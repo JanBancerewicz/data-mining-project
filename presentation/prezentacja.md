@@ -124,7 +124,7 @@ Gabriel Myszkier · Jan Bancerewicz · Franciszek Fabiński
 
 ## Kryteria sukcesu
 
-Pełna inwentaryzacja zbioru, identyfikacja problemów jakościowych oraz wyłonienie hipotez do dalszej analizy w kolejnych etapach.
+Poznanie całości zbioru danych, identyfikacja problemów jakościowych oraz wyłonienie hipotez do dalszej analizy w kolejnym etapie.
 
 ---
 
@@ -148,7 +148,7 @@ Pełna inwentaryzacja zbioru, identyfikacja problemów jakościowych oraz wyłon
 ## Pliki
 
 - `survey_results_public.csv` – odpowiedzi
-- `survey_results_schema.csv` – mapa: nazwa kolumny → pełne pytanie
+- `survey_results_schema.csv` – mapa: nazwa kolumny -> pełne pytanie
 - Dokument PDF z metodyką
 
 **Schemat** zawiera 154 wpisy (153 pytania + Respondent ID).
@@ -165,12 +165,12 @@ Pełna inwentaryzacja zbioru, identyfikacja problemów jakościowych oraz wyłon
 
 <div style="text-align:center;">
 <div class="stat">51 392</div>
-<div class="label">respondentów (przykładów)</div>
+<div class="label">przykładów</div>
 </div>
 
 <div style="text-align:center;">
 <div class="stat">154</div>
-<div class="label">kolumny (pytania)</div>
+<div class="label">kolumny</div>
 </div>
 
 <div style="text-align:center;">
@@ -186,21 +186,21 @@ Pełna inwentaryzacja zbioru, identyfikacja problemów jakościowych oraz wyłon
 
 - Strona badania deklaruje **64 000** odpowiedzi – w pliku publicznym znajduje się **80,3%** z nich
 - Brakujące **19,7%** zostało prawdopodobnie odfiltrowane przez organizatorów (niska jakość, niedbałe lub złośliwe wpisy)
-- **45,3%** wszystkich komórek to wartości NA – głównie z powodu pytań warunkowych
+- **45,3%** wszystkich komórek to wartości NA – powodu pytań warunkowych i opcjonalnych
 
 ---
 
-# Typy atrybutów i mechanika ankiety
+# Typy atrybutów i charakterystyka ankiety
 
 <div class="columns">
 
 <div>
 
-## 71 nominalnych · 76 porządkowych · 6 numerycznych
+## 43 nominalnych · 107 porządkowych · 3 numeryczne
 
-- **Nominalne (71)**: 49 jednokrotnego wyboru + 22 wielokrotnego wyboru, część z opcją własnej odpowiedzi
-- **Porządkowe (76)**: dominuje **skala Likerta 1–5** – Agreement (44), Importance (26), Satisfaction (6), plus 11 pytań Influence
-- **Numeryczne (6)**: 3 ciągłe (płaca + godziny w tygodniu) + 3 oceny w skali 0–10 (analizowane osobno)
+- **Nominalne (43)**: 20 jednokrotnego wyboru + 23 wielokrotnego wyboru, część z opcją własnej odpowiedzi
+- **Porządkowe (107)**: dominuje **skala Likerta 1–5** – Agreement (44), Importance (26), Satisfaction (6), plus 11 pytań Influence
+- **Numeryczne (3)**: 3 ciągłe (płaca i godziny w tygodniu)
 
 </div>
 
@@ -209,10 +209,10 @@ Pełna inwentaryzacja zbioru, identyfikacja problemów jakościowych oraz wyłon
 ## Pytania warunkowe i braki
 
 - **37 pytań** wyświetlanych warunkowo
-- **2 pytania** losowe (część grupy)
-- **1 pytanie** kombinowane
+- **2 pytania** wyświetlane losowo
+- **1 pytanie** o bardziej skomplikowanym warunku wyświetlania
 - Wiele pytań **nie wymagało odpowiedzi**
-- Pusta odpowiedź → `"NA"` → pandas `NaN` – **bez dodatkowej obróbki**
+- Pusta odpowiedź `"NA"` -> pandas interpretuje jako `NaN` -> **nie wymaga dodatkowej obróbki**
 
 </div>
 
@@ -229,22 +229,23 @@ Pełna inwentaryzacja zbioru, identyfikacja problemów jakościowych oraz wyłon
 ---
 
 # Histogramy atrybutów numerycznych
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
 
-![w:850](images/04_histogramy_num.png)
+![h:450](images/04_histogramy_num.png)
 
-**Salary** mediana 50k · **ExpectedSalary** mediana 29k · **HoursPerWeek** mediana 1h. Silne piki przy 0 sugerują brak deklarowania pełnych kwot.
+Silne piki przy 0 sugerują brak deklarowania pełnych kwot.
 
 ---
 
 # Wykresy pudełkowe i wartości oddalone
 
+![w:720](images/05_boxploty_num.png)
+
 <div class="columns">
-
-<div>
-
-![w:520](images/05_boxploty_num.png)
-
-</div>
 
 <div>
 
@@ -253,6 +254,11 @@ Pełna inwentaryzacja zbioru, identyfikacja problemów jakościowych oraz wyłon
 - **Salary**: 157 odst. (~1,2%)
 - **ExpectedSalary**: 26 odst. (~1%)
 - **HoursPerWeek**: 2 332 odst. – wynik silnej koncentracji przy 0–1 h
+
+</div>
+
+<div>
+
 
 ## Wniosek
 
@@ -265,12 +271,17 @@ Outliery **nie są skrajnie odległe** od reszty rozkładu – wskazuje to na **
 ---
 
 # Problem z walutą
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
 
 <div class="columns">
 
 <div>
 
-![w:480](images/06_currency_dist.png)
+![w:800](images/06_currency_dist.png)
 
 </div>
 
@@ -349,7 +360,7 @@ Pomnożyć kwoty przez kursy z **30 czerwca 2017** (data publikacji danych) – 
 
 ![w:480](images/11_boxplot_per_currency_raw.png)
 
-**Przed przeliczeniem** – mediany w jednostkach lokalnych są **niesporównywalne** (PLN 20k vs USD 90k).
+**Przed przeliczeniem** – mediany w jednostkach lokalnych są **nieporównywalne** (PLN 20k vs USD 90k).
 
 </div>
 
@@ -357,7 +368,7 @@ Pomnożyć kwoty przez kursy z **30 czerwca 2017** (data publikacji danych) – 
 
 ![w:480](images/12_boxplot_per_currency_USD.png)
 
-**Po przeliczeniu na USD** – teraz widać prawdziwą hierarchię: USD ≈ \$90k, GBP ≈ \$63k, AUD ≈ \$51k, EUR ≈ \$47k, CAD ≈ \$41k.
+**Po przeliczeniu na USD** – teraz widać hierarchię: USD ≈ \$90k, GBP ≈ \$63k, AUD ≈ \$51k, EUR ≈ \$47k, CAD ≈ \$41k.
 
 </div>
 
@@ -366,10 +377,27 @@ Pomnożyć kwoty przez kursy z **30 czerwca 2017** (data publikacji danych) – 
 ---
 
 # Salary i ExpectedSalary – łącznie w USD
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
 
-![w:780](images/15_all_currencies_combined_capped.png)
+<div class="columns">
+
+<div>
+
+![h:550](images/15_all_currencies_combined_capped.png)
+</div>
+
+<div>
 
 **n = 11 078** (Salary), mediana **\$56 998** · **ExpectedSalary** mediana **\$35 000**. Globalna mediana niższa niż w USA z powodu krajów rozwijających się (Indie, Rosja).
+</div>
+
+</div>
+
+
 
 ---
 
@@ -413,6 +441,11 @@ Mediana **9** – najwyższa, silna lojalność
 ---
 
 # Agreement (44 pytania) i Importance (26 pytań)
+<style scoped>  
+  img {  
+    max-height: 420px;  
+  }  
+</style>
 
 <div class="columns">
 
@@ -421,7 +454,7 @@ Mediana **9** – najwyższa, silna lojalność
 ![w:460](images/19_agreement_likert.png)
 
 ### Agreement
-Postawy o pracy, narzędziach, SO – **dominują zgody (4–5)**.
+Postawy o pracy, narzędziach, SO
 
 </div>
 
@@ -439,6 +472,11 @@ Priorytety w pracy/rekrutacji – **rola, kompensacja i komunikacja na szczycie*
 ---
 
 # Satisfaction (sprzęt) i Influence (wpływ na zakupy)
+<style scoped>  
+  img {  
+    max-height: 420px;  
+  }  
+</style>
 
 <div class="columns">
 
@@ -473,10 +511,25 @@ Wpływ na decyzje zakupowe – **dominuje "1: brak wpływu"** dla większości k
 ---
 
 # Pytania kategoryczne – część 1
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
 
-![w:1000](images/23_categorical_part1.png)
+<div class="columns">
+
+<div>
+
+![w:450](images/23_categorical_part1.png)
+
+</div>
+<div>
 
 Profesja, kraj, edukacja, zatrudnienie, firma, doświadczenie. Dominują: USA + Indie, Bachelor's degree, full-time, Web/Full-stack.
+
+</div>
+</div>
 
 ---
 
@@ -489,7 +542,7 @@ Profesja, kraj, edukacja, zatrudnienie, firma, doświadczenie. Dominują: USA + 
 ![w:460](images/24_categorical_part2.png)
 
 ### Środowisko pracy
-Currency, godzina rozpoczęcia, kontrola wersji (**Git ~70%**), commity (`Multiple times a day`), tabs vs spaces, **Overpaid** (mediana: somewhat underpaid).
+Currency, godzina rozpoczęcia, kontrola wersji, commity, tabs vs spaces, Overpaid (mediana: somewhat underpaid).
 
 </div>
 
@@ -506,32 +559,56 @@ Większość znajduje odpowiedzi **kilka razy w tygodniu**, ale rzadko zadaje py
 
 ---
 
-# Multi-select – typy developerów, benefity, technologie
+# Multi-select – typy developerów, technologie
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
 
-![w:920](images/26_multiselect_part1.png)
+<div class="columns">
+<div>
+
+![h:550](images/26_multiselect_part1.png)
+</div>
+<div>
 
 **Web developer** dominuje (~50%), **MobileDeveloper** głównie Android+iOS, **Self-taught** w 50%+ przypadków, **Vacation/days off** najważniejszym benefitem.
+</div>
+</div>
 
 ---
 
 # Multi-select – języki, frameworki, bazy, narzędzia
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
 
-![w:850](images/27_multiselect_part2.png)
+<div class="columns">
+<div>
+
+![h:500](images/27_multiselect_part2.png)
+</div>
+<div>
 
 **JavaScript, SQL, Java, C#** najczęstsze · **Node.js, AngularJS, .NET Core** · **MySQL** · **VS, Notepad++, Sublime** · **Agile, Scrum**.
+</div>
+</div>
 
 ---
 
 # Demografia respondentów
 
-## Sygnał o reprezentacji
+## Reprezentacyjność respondentów
 
 - **Gender**: ~62% Mężczyźni, ~6% Kobiety
 - **Race**: ~48% biali, długi ogon mniejszości
 - **StackOverflowDevices**: ~70% Desktop, ~25% Android browser, ~10% iOS browser
 - Najważniejsze metryki oceny pracownika: **Customer satisfaction** (~45%), **On time/in budget** (~35%)
 
-Zbiór jest **silnie skoszony** demograficznie – wnioski uogólniające na całą populację programistów wymagają ostrożności.
+Zbiór jest **silnie stronniczy** demograficznie – wnioski uogólniające na całą populację programistów wymagają ostrożności.
 
 ---
 
@@ -543,13 +620,45 @@ Zbiór jest **silnie skoszony** demograficznie – wnioski uogólniające na ca�
 
 ---
 
-# Pełna macierz korelacji – 109 zakodowanych kolumn
+# Pełna macierz korelacji – 109x109
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
 
 <div class="columns">
 
 <div>
 
-![w:540](images/29_corr_full.png)
+![h:550](images/28_corr_full_umasked.png)
+
+</div>
+
+<div>
+
+## Problem ze spólnymi przykładami
+
+Niektóre pary atrybutów nie mają, lub mają niewiele wspólnych przykładów. Zdecydowaliśmy wymaskować komórki macierzy o liczbie wspólnych przykładów mniejszej niż 500 (~1% zbioru).
+
+</div>
+
+</div>
+
+---
+
+# Wymaskowana macierz korelacji – 109x109
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
+
+<div class="columns">
+
+<div>
+
+![h:550](images/29_corr_full.png)
 
 </div>
 
@@ -563,7 +672,7 @@ Pytania o wpływ na decyzje (Cloud, Servers, Database) – **silny blok** w praw
 ### 2. EquipmentSatisfied*
 CPU, RAM, RW, Storage – **wewnętrznie spójne**.
 
-### 3. StackOverflow*
+### 3. StackOverflow* (lewy górny róg)
 JobSearch, JobListing, CompanyPage – **klaster zachowań związanych z pracą**.
 
 </div>
@@ -610,7 +719,12 @@ JobSearch, JobListing, CompanyPage – **klaster zachowań związanych z pracą*
 
 ---
 
-# Top 20 najmocniejszych korelacji dodatnich
+# Top 20 najmocniejszych korelacji
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
 
 <div class="columns">
 
@@ -640,6 +754,11 @@ JobSearch, JobListing, CompanyPage – **klaster zachowań związanych z pracą*
 ---
 
 # Top 20 najmocniejszych korelacji ujemnych
+<style scoped>  
+  img {  
+    max-height: unset;  
+  }  
+</style>
 
 <div class="columns">
 
@@ -716,7 +835,7 @@ JobSearch, JobListing, CompanyPage – **klaster zachowań związanych z pracą*
 ## Wyzwania
 - **45,3%** wszystkich komórek = NA – efekt warunkowych pytań, nie błąd jakości
 - **Salary** i **ExpectedSalary** w **różnych walutach** – wymagają ujednolicenia
-- **Skala demograficzna** silnie skoszona (mężczyźni, USA-centric)
+- **Stronnicza demografia** (mężczyźni, USA)
 - Mała liczba prób w niektórych podgrupach (np. ExpectedSalary dla AUD: n=31)
 
 </div>
@@ -732,12 +851,13 @@ JobSearch, JobListing, CompanyPage – **klaster zachowań związanych z pracą*
 <div>
 
 ## Co osiągnęliśmy?
-- **Pełna inwentaryzacja** zbioru
+- **Poznanie** zbioru danych
 - **Identyfikacja kluczowych grup** atrybutów: Influence, Equipment, StackOverflow – kandydaci do redukcji wymiarów
 - **Ujednolicenie atrybutów numerycznych** (Salary/ExpectedSalary → USD)
 - **Ocena jakości** – dane wysokiej jakości
 
-**Czy dane są wystarczające?** Tak – dla planowanej eksploracji w kolejnych etapach (klasyfikacja roli developera, prognoza zarobków, analiza skupień postaw).
+<!-- Nie mieści się na slajdzie -->
+<!-- **Czy dane są wystarczające?** Tak – dla planowanej eksploracji w kolejnych etapach (klasyfikacja roli developera, prognoza zarobków, analiza skupień postaw). -->
 
 </div>
 
