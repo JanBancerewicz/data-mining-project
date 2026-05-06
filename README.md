@@ -7,6 +7,10 @@ Jupyter notebook development project managed with [uv](https://docs.astral.sh/uv
 make install
 ```
 
+## Presentation
+
+To generate the presentation, run marp command from VS Code extension in the `presentation/` folder.
+
 ## Running
 
 `make lab` - Start JupyterLab at `http://localhost:8888`;
