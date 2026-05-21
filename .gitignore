@@ -5,3 +5,8 @@ __pycache__/
 .DS_Store
 .idea/
 *pycharm-support-libs/
+extra/
+
+# data – duże pliki nienadające się do repozytorium
+data/*.csv
+data/*.pkl
