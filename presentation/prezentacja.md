@@ -11,6 +11,7 @@ style: |
     background: #ffffff;
     color: #2c3e50;
     padding: 35px 55px 50px 55px;
+    font-size: 22px;
   }
   section.lead {
     background: linear-gradient(135deg, #1a3a5c 0%, #2c5282 100%);
@@ -229,11 +230,6 @@ Poznanie całości zbioru danych, identyfikacja problemów jakościowych oraz wy
 ---
 
 # Histogramy atrybutów numerycznych
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 ![h:450](images/04_histogramy_num.png)
 
@@ -271,11 +267,6 @@ Outliery **nie są skrajnie odległe** od reszty rozkładu – wskazuje to na **
 ---
 
 # Problem z walutą
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 <div class="columns">
 
@@ -377,11 +368,6 @@ Pomnożyć kwoty przez kursy z **30 czerwca 2017** (data publikacji danych) – 
 ---
 
 # Salary i ExpectedSalary – łącznie w USD
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 <div class="columns">
 
@@ -441,11 +427,6 @@ Mediana **9** – najwyższa, silna lojalność
 ---
 
 # Agreement (44 pytania) i Importance (26 pytań)
-<style scoped>  
-  img {  
-    max-height: 420px;  
-  }  
-</style>
 
 <div class="columns">
 
@@ -472,11 +453,6 @@ Priorytety w pracy/rekrutacji – **rola, kompensacja i komunikacja na szczycie*
 ---
 
 # Satisfaction (sprzęt) i Influence (wpływ na zakupy)
-<style scoped>  
-  img {  
-    max-height: 420px;  
-  }  
-</style>
 
 <div class="columns">
 
@@ -511,11 +487,6 @@ Wpływ na decyzje zakupowe – **dominuje "1: brak wpływu"** dla większości k
 ---
 
 # Pytania kategoryczne – część 1
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 <div class="columns">
 
@@ -560,11 +531,6 @@ Większość znajduje odpowiedzi **kilka razy w tygodniu**, ale rzadko zadaje py
 ---
 
 # Multi-select – typy developerów, technologie
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 <div class="columns">
 <div>
@@ -580,11 +546,6 @@ Większość znajduje odpowiedzi **kilka razy w tygodniu**, ale rzadko zadaje py
 ---
 
 # Multi-select – języki, frameworki, bazy, narzędzia
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 <div class="columns">
 <div>
@@ -621,11 +582,6 @@ Zbiór jest **silnie stronniczy** demograficznie – wnioski uogólniające na c
 ---
 
 # Pełna macierz korelacji – 109x109
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 <div class="columns">
 
@@ -648,11 +604,6 @@ Niektóre pary atrybutów nie mają, lub mają niewiele wspólnych przykładów.
 ---
 
 # Wymaskowana macierz korelacji – 109x109
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 <div class="columns">
 
@@ -682,12 +633,16 @@ JobSearch, JobListing, CompanyPage – **klaster zachowań związanych z pracą*
 ---
 
 # Korelacje wewnątrz grup Likerta
+<style scoped>
+  section { font-size: 18px; }
+  img { max-height: unset; }
+</style>
 
 <div class="columns">
 
 <div>
 
-![w:480](images/30_corr_agreement.png)
+![w:360](images/30_corr_agreement.png)
 
 ### Agreement (44 pytania)
 - **StackOverflowHelpful &harr; StackOverflowBetter** (r ≈ 0.45)
@@ -698,7 +653,7 @@ JobSearch, JobListing, CompanyPage – **klaster zachowań związanych z pracą*
 
 <div>
 
-![w:480](images/31_corr_importance.png)
+![w:360](images/31_corr_importance.png)
 
 ### Importance (26 pytań)
 - ImportantHiringEducation &harr; EducationImportant (r ≈ 0.47)
@@ -720,11 +675,6 @@ JobSearch, JobListing, CompanyPage – **klaster zachowań związanych z pracą*
 ---
 
 # Top 20 najmocniejszych korelacji
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 <div class="columns">
 
@@ -754,11 +704,6 @@ JobSearch, JobListing, CompanyPage – **klaster zachowań związanych z pracą*
 ---
 
 # Top 20 najmocniejszych korelacji ujemnych
-<style scoped>  
-  img {  
-    max-height: unset;  
-  }  
-</style>
 
 <div class="columns">
 
