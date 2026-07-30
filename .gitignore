@@ -10,3 +10,6 @@ extra/
 # data – duże pliki nienadające się do repozytorium
 data/*.csv
 data/*.pkl
+data/survey_results_public.csv
+data/survey_results_schema.csv
+uv.lock
